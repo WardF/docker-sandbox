@@ -24,7 +24,6 @@
 - Must include **every** heading level present, with indentation that reflects nesting depth.
 - Every entry must carry its hierarchical number.
 - EVERY HEADING LEVEL no matter how deep must have an entry in the TOC. 
-- Section headers in the document should backlink to the TOC.
 
 ## Narrative Order (within each section)
 

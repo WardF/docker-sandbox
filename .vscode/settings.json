@@ -7,6 +7,6 @@
   //   dense.css     — Compact, high-density for side-by-side viewing
   //   print.css     — High-contrast, print/PDF-friendly
   "markdown.styles": [
-    ".vscode/themes/default.css"
+    ".vscode/themes/dense.css"
   ]
 }

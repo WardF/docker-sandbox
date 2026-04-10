@@ -5,8 +5,7 @@ subdirectory with its own git repository. Work in the correct subdirectory for t
 you are modifying.
 
 When asked to generate reports
-- Reference the additional custom instructions file copilot-instructions-reports-rewritten.md for additional formatting requirements.
-- After generating reports, double-check that the format adheres to the format in copilot-instructions-reports-rewritten.md, with particular attention to inline references, forward references, and reverse links in the references appendix.
+- Reference the additional custom instructions file copilot-instructions-reports.md for additional formatting requirements. After generating reports, double-check that the format adheres to the requested format, with particular attention to inline references, forward references, and reverse links in the references appendix.
 
 ## AI-Assisted Contribution Policy
 
