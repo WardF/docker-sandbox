@@ -1,0 +1,85 @@
+/*
+ * dense.css — Compact, high-information-density theme for AI-REPORTS markdown preview.
+ * Designed for side-by-side viewing with code. Smaller font, tighter spacing.
+ */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f2328;
+  background-color: #ffffff;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+/* Headings */
+h1 { font-size: 1.6em; border-bottom: 2px solid #d0d7de; padding-bottom: 0.25em; margin-top: 0; margin-bottom: 0.5rem; color: #0550ae; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.2em; margin-top: 1.4rem; margin-bottom: 0.4rem; color: #1f2328; }
+h3 { font-size: 1.08em; margin-top: 1.1rem; margin-bottom: 0.3rem; color: #1f2328; }
+h4 { font-size: 0.98em; margin-top: 0.9rem; margin-bottom: 0.2rem; color: #57606a; }
+h5 { font-size: 0.9em; margin-top: 0.75rem; margin-bottom: 0.2rem; color: #57606a; }
+
+/* Horizontal rules */
+hr { border: none; border-top: 1px solid #d0d7de; margin: 1.2rem 0; }
+
+/* Blockquotes (verdict) */
+blockquote {
+  border-left: 3px solid #0550ae;
+  background: #ddf4ff;
+  margin: 0.8rem 0;
+  padding: 0.4rem 0.8rem;
+  color: #1f2328;
+  border-radius: 0 3px 3px 0;
+  font-size: 0.96em;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6rem 0;
+  font-size: 0.9em;
+}
+th {
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  padding: 5px 9px;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  border: 1px solid #d0d7de;
+  padding: 4px 9px;
+}
+tr:nth-child(even) td { background-color: #f6f8fa; }
+
+/* Code */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.87em;
+  background-color: #eaeef2;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  color: #cf222e;
+}
+pre {
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 5px;
+  padding: 0.7rem 1rem;
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.45;
+  margin: 0.6rem 0;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: #1f2328;
+}
+
+/* Links */
+a { color: #0550ae; text-decoration: none; }
+a:hover { text-decoration: underline; }

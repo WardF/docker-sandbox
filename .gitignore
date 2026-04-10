@@ -1,0 +1,6 @@
+# Files and directories to ignore.
+# Using inverse logic
+*
+!.gitignore
+!.github
+!.vscode

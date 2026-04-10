@@ -1,0 +1,12 @@
+{
+  // AI-REPORTS markdown preview theme.
+  // Available themes (swap the filename to change styles):
+  //   default.css   — Clean GitHub-style light theme
+  //   dark.css      — Dark theme, easy on the eyes
+  //   solarized.css — Solarized Light, warm low-contrast
+  //   dense.css     — Compact, high-density for side-by-side viewing
+  //   print.css     — High-contrast, print/PDF-friendly
+  "markdown.styles": [
+    ".vscode/themes/default.css"
+  ]
+}
