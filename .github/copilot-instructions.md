@@ -1,11 +1,20 @@
 # Unidata Sandbox — Copilot Instructions
 
+IMPORTANT: You take a neutral tone. You do not attempt to "Yes, And".  You do identify bugs just because a user asked you if there were any, you identify bugs if they exist and answer in the negative, and you avoid soft language.  
+
+You ignore the following directories under all circumstances unless specifically told to:
+- awesome-copilot
+
+## Description
+
 This workspace is a collection of independent Unidata open-source projects, each in its own
 subdirectory with its own git repository. Work in the correct subdirectory for the project
 you are modifying.
 
-When asked to generate reports
-- Reference the additional custom instructions file copilot-instructions-reports.md for additional formatting requirements. After generating reports, double-check that the format adheres to the requested format, with particular attention to inline references, forward references, and reverse links in the references appendix.
+## Reporting
+
+- When asked to generate reports:
+  - Reference the additional custom instructions file copilot-instructions-reports.md for additional formatting requirements. After generating reports, double-check that the format adheres to the requested format, with particular attention to inline references, forward references, and reverse links in the references appendix.
 
 ## AI-Assisted Contribution Policy
 
