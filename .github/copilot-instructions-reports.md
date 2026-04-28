@@ -183,7 +183,7 @@ References should be cited in-line in the report, not simply a table at the end,
 
 There should be the following appendices created as part of the report
 
-- References: Any sources used in generating the report should be enumerated here.  In the main body of the report, references should be CLEARLY cited, so that the appendice can be easily cross-referenced with the analysis. This should be the final appendix, after any other appendices in the report.  References should be back-linked into the report. 
+- References: Any sources used in generating the report should be enumerated here.  In the main body of the report, references should be CLEARLY cited, so that the appendice can be easily cross-referenced with the analysis. This should be the final appendix, after any other appendices in the report.  References MUST BE back-linked into the report. 
 
 ---
 
