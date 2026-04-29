@@ -136,7 +136,9 @@ TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"  # canonicalize to absolute path
 REPOS=()
 for entry in "$TARGET_DIR"/*/; do
     [[ -d "$entry" ]] || continue
-    [[ -e "${entry}.git" ]] && REPOS+=("$entry")
+    [[ -e "${entry}.git" ]] || continue
+    is_skipped "$(basename "${entry%/}")" && continue
+    REPOS+=("$entry")
 done
 
 if [[ ${#REPOS[@]} -eq 0 ]]; then
@@ -202,10 +204,7 @@ for repo in "${REPOS[@]}"; do
     extra_fetch="${extra_fetch# }"  # trim leading space
 
     # Determine action annotation
-    if is_skipped "$name"; then
-        bullet="${YELLOW}⊘${NC}"
-        action="  ${YELLOW}(skipped — --skip argument)${NC}"
-    elif [[ -n "$behind" && "$behind" -eq 0 ]]; then
+    if [[ -n "$behind" && "$behind" -eq 0 ]]; then
         bullet="${YELLOW}⊘${NC}"
         action="  ${YELLOW}(skipped — up to date)${NC}"
     elif [[ -z "$pull_remote" ]]; then
@@ -246,14 +245,6 @@ for repo in "${REPOS[@]}"; do
     printf "${BOLD}%s${NC}\n" "$SEP"
     printf "${BOLD}  %s${NC}\n" "$name"
     printf "${BOLD}%s${NC}\n" "$SEP"
-
-    # Skip repos excluded via --skip
-    if is_skipped "$name"; then
-        info "Skipping (--skip argument)."
-        SKIP=$((SKIP + 1))
-        echo
-        continue
-    fi
 
     # Collect remotes for this repo
     remotes=()
