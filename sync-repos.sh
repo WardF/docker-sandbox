@@ -191,6 +191,19 @@ for repo in "${REPOS[@]}"; do
         behind_str="${YELLOW}${behind} ${noun_c} behind${NC}"
     fi
 
+    # Fork check: if 'upstream' remote exists, compare local main against upstream/main
+    fork_str=""
+    if git -C "$repo" remote 2>/dev/null | grep -q "^upstream$"; then
+        up_behind=""
+        up_behind="$(git -C "$repo" rev-list --count "main..upstream/main" 2>/dev/null)" || true
+        if [[ -z "$up_behind" ]]; then
+            fork_str="${YELLOW}↑ fork · upstream/main status unknown${NC}"
+        elif [[ "$up_behind" -gt 0 ]]; then
+            noun_u="$([ "$up_behind" -eq 1 ] && echo commit || echo commits)"
+            fork_str="${YELLOW}↑ fork · main is ${up_behind} ${noun_u} behind upstream/main${NC}"
+        fi
+    fi
+
     # Collect remotes; prefer origin as pull target, gather extras for fetch
     pull_remote=""; extra_fetch=""
     while IFS= read -r r; do
@@ -218,6 +231,7 @@ for repo in "${REPOS[@]}"; do
 
     printf "  %b ${BOLD}%-26s${NC}  ${GREEN}%-30s${NC}  %b%s\n" \
         "$bullet" "$name" "$branch" "$behind_str" "$action"
+    [[ -n "$fork_str" ]] && printf "    %b\n" "$fork_str"
 done
 echo
 
