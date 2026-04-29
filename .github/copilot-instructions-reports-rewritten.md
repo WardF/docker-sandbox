@@ -7,9 +7,10 @@
 - **Naming:** ALL CAPS, prefixed `AI-`, descriptive of context — e.g., `AI-PR-136-DISALLOW-NAN-INF.md`.
 - **Placement:** `AI-REPORTS/` at project root unless otherwise specified. For multi-project workspaces, include the project name in the filename. Issue/PR reports go in a project-specific subdirectory under `AI-REPORTS/`. Deep-research reports go in `AI-REPORTS/RESEARCH/`.
 - **Status changes:** when a report is updated and the PR/issue status has changed, prepend the new status to the filename (e.g., `MERGED-AI-PR-...`), move the file into a matching subdirectory (e.g., `MERGED/`), and update the status field in the report.
+- **Draft PRs:** reports for PRs that are in draft state must be prefixed with `DRAFT-` (e.g., `DRAFT-AI-PR-...`) and placed in a `DRAFT/` subdirectory inside the project-specific reports directory (e.g., `AI-REPORTS/netcdf-c/DRAFT/`). When a draft PR is promoted to ready-for-review, remove the `DRAFT-` prefix and move the file up to the main project subdirectory. When it merges or closes, apply the normal `MERGED-` / `CLOSED-` prefix and move to the matching subdirectory.
 - **CI failures:** report them; do not investigate them.
 - **Reference links:** Markdown reference link definitions (`[label]: url`) MUST be present so that inline citations resolve as clickable links. References MUST be cited inline in the body — not only listed in an appendix.
-- **Citation anchors and backlinks:** Every inline citation in the body must be immediately preceded by an HTML anchor: `<a id="cite-N-K"></a>[text][ref-N]`, where N is the reference number and K is the sequential use count (1 for the first use, 2 for the second, etc.). The References appendix table must include a `↩` column with links back to each anchor: `[↩](#cite-N-1)` for a single use, `[↩1](#cite-N-1) [↩2](#cite-N-2)` for multiple uses. This is what makes references bidirectionally navigable.
+- **Citation anchors and backlinks:** Every inline citation in the body must be immediately preceded by an HTML anchor: `<a id="cite-N-K"></a>[text][ref-N]`, where N is the reference number and K is the sequential use count (1 for the first use, 2 for the second, etc.). The reference in the body should be presented using standard conventions, e.g. superscript, or bracketed reference number, to visually indicate that it is a linked, numbered reference. The References appendix table must include a `↩` column with links back to each anchor: `[↩](#cite-N-1)` for a single use, `[↩1](#cite-N-1) [↩2](#cite-N-2)` for multiple uses. This is what makes references bidirectionally navigable.
 - **External citations for technical claims:** Assertions about language-defined or platform-defined behavior — undefined behavior, standard library semantics, POSIX behavior, compiler or OS specifics — MUST be accompanied by an external citation (e.g., C/C++ standard, POSIX specification, cppreference.com, or relevant vendor documentation). Do not assert UB or standard behavior without a citable source.
 
 ### Editing Existing Reports
@@ -37,7 +38,11 @@ Include every heading at every level, properly indented to reflect nesting depth
 ### Near the Top of Every Document
 
 - **Audience line:** one sentence identifying the intended reader and assumed background knowledge.
-- **Prompt summary:** brief restatement of the user's request.
+- **Prompt summary:** A verbatim copy of the user's request, and then brief restatement of the user's request showing how it was interpreted.
+- **How to read this document:** (Present this in a highlighted callout block). A brief statement of how to read the document as follows (not verbatim if it can be updated for clarity):
+   - Scan the front matter for initial summary information
+   - Read the Appendices for additional insights
+   - Visit the body of the report based on these initial impressions.
 
 ### Style
 
@@ -73,8 +78,6 @@ Summarize changed files or configs in a compact Markdown table with linked file 
 At the **bottom** of every document:
 1. Attribution line: name the tool/author and date.
 2. Immediately after, an AI limitation `[!CAUTION]` block.
-
-Also place the `[!CAUTION]` block at the **top of the file**, immediately after the H1 title.
 
 Adapt the caveat text to the specific report context (e.g., call out any known errors made during the session, or note any conflict of interest). Do not copy the template verbatim if a more specific caveat is warranted. Template:
 
@@ -123,7 +126,19 @@ Use exactly: **High**, **Medium**, or **Low**.
 
 #### Backwards Compatibility
 
-Do not suggest fixes that affect backwards compatibility without a highly visible warning that explains the impact.
+Do not suggest fixes that affect backwards compatibility without a highly visible warning that explains the impact.  Backwards compatibility breakage must be avoided at all cost.
+
+#### Platform compatibility
+
+For PRs, you must consider whether changes would break on the following common platforms:
+* 32-bit systems
+* 64-bit systems
+* AMD architecture
+* ARM architecture
+* Big-Endian Architecture
+* Little-Endian Architecture
+
+You must also consider whether changes would break platform compatibility for Windows (MSVC as well as Cygwin or MinGW environments), Linux, or MacOS systems. 
 
 #### Draft PRs
 
