@@ -101,13 +101,24 @@ Context-specific rules take precedence over the general rules above when they co
 
 Avoid pseudo-code. Clearly mark any pseudo-code that cannot be avoided.
 
+### Issue Reviews (in order)
+
+#### Required Sections (in order)
+
+1. **Metadata table** (compact Markdown): Issue link, author, participants.
+2. **Verdict blockquote** — immediately after the metadata table, before the TOC. Describes whether the issue is valid, and an estimate of how urgent (or not) the issue is.  
+   > **Verdict: [Verdict Decision] ** Brief reason.
+3. **Background** section:
+   - One subsection per linked GitHub issue: summarize the issue and any discussion on it.
+   - One subsection summarizing any linked PR discussion (review comments, conversation).
+
 ### PR Reviews
 
 #### Required Sections (in order)
 
 1. **Metadata table** (compact Markdown): PR link, author, requested reviewer, status, branch, net change count.
-2. **Verdict blockquote** — immediately after the metadata table, before the TOC. One sentence:
-   > **Verdict: Needs Changes.** Brief reason.
+2. **Verdict blockquote** — immediately after the metadata table, before the TOC. The verdict should help guide whether the PR should be accepted as is, with changes, or rejected. 
+   > **Verdict: [Verdict Decision] ** Brief reason.
 3. **Background** section:
    - One subsection per linked GitHub issue: summarize the issue and any discussion on it.
    - One subsection summarizing the PR discussion (review comments, conversation).

@@ -4,6 +4,7 @@ IMPORTANT: You take a neutral tone. You do not attempt to "Yes, And".  You do id
 
 You ignore the following directories under all circumstances unless specifically told to:
 - awesome-copilot
+- protoMOMxx
 
 ## Description
 
@@ -41,6 +42,7 @@ Treat this policy as applying across all projects in this workspace.
 | Directory | Language(s) | Build System |
 |---|---|---|
 | `metpy/` | Python 3.11+ | setuptools / pytest |
+| `siphon/` | Python 3.11+ | setuptools / pytest |
 | `netcdf-java/` | Java 8+ (compiled w/ 17) | Gradle (Kotlin DSL) |
 | `tds/` | Java | Gradle (Kotlin DSL) |
 | `IDV/` | Java | Ant |
@@ -50,6 +52,8 @@ Treat this policy as applying across all projects in this workspace.
 | `udunits-2/` | C | CMake + autotools |
 | `ldm/` | C | autotools |
 | `awips2/` | Java + Python | Mixed (RPM/EDEX/CAVE) |
+| `docker-nctests/` | Shell / Dockerfile | Docker |
+| `science-gateway/` | Shell / Ansible | OpenStack / Ansible |
 
 ---
 
@@ -247,3 +251,91 @@ ant
 - `localization/` contains site/base/user configuration layers that override each other.
 - For Python development, the API is in `pythonPackages/dynamicserialize/` and
   `pythonPackages/ufpy/`.
+
+---
+
+## Siphon (`siphon/`)
+
+### Build & Test
+
+```bash
+# Install in editable mode with dev dependencies
+pip install -e ".[test]"
+
+# Run all tests
+pytest tests/
+
+# Lint (check then fix)
+ruff check src/
+ruff format src/
+```
+
+### Architecture
+
+- Source lives in `src/siphon/`; tests under `tests/`.
+- Key modules: `catalog.py` (TDS catalog access), `simplewebservice/` (NCSS, NEXRAD,
+  NDBC, etc.), `cdmr/` (CDM Remote Protocol), `http_util.py`, `ncss.py`.
+- Uses `vcrpy` for HTTP fixture recording in tests — network calls are pre-recorded in
+  `tests/fixtures/`. Run tests with network access to regenerate fixtures.
+- Same toolchain as MetPy: `ruff`, numpy docstring convention, single quotes,
+  95-character line length, BSD-3-Clause SPDX headers.
+- `filterwarnings = "error"` in pytest config — warnings become test failures.
+
+---
+
+## docker-nctests (`docker-nctests/`)
+
+### Overview
+
+Docker images for automated regression and ABI (Application Binary Interface) testing of
+Unidata netCDF libraries (`netcdf-c`, `netcdf-fortran`, `netcdf-cxx4`, `netcdf-java`,
+`netcdf4-python`, NCO). There is no language source to compile in this repo — all logic is
+in shell scripts and Dockerfiles.
+
+### Usage
+
+```bash
+# Build and push all images (requires Docker)
+cd tests-regression
+bash build-push-all.sh
+
+# Run regression tests against a branch/PR
+bash run_netcdf_tests.sh
+
+# Run ABI diff checks
+cd tests-abi
+bash run_abi.sh
+```
+
+### Architecture
+
+- `tests-regression/`: Dockerfiles and scripts for build-and-test runs across compilers
+  (`gcc`, `clang`, `mpicc`, `intelone`). Controlled via `USE_CC`/`USE_CXX` env vars.
+- `tests-abi/`: Dockerfiles and scripts for C/C++/Fortran ABI diff checks using
+  `abidiff`.
+- Base image is Ubuntu 64-bit; parallel variants use MPICH.
+
+---
+
+## Science Gateway (`science-gateway/`)
+
+### Overview
+
+Infrastructure-as-code for running Unidata services on the NSF Jetstream cloud
+(OpenStack). No application source to build — all work is shell scripts, Ansible playbooks,
+and OpenStack CLI recipes.
+
+### Structure
+
+- `openstack/`: OpenStack CLI scripts and Ansible playbooks for provisioning VMs.
+- `vms/`: Per-service subdirectories (`jupyter/`, `thredds/`, `idd-relay/`,
+  `idd-archiver/`, `mcidas/`, `ramadda/`, `science-gateway/`, `wrf/`, etc.), each with
+  its own `readme.md` and helper scripts.
+- `ssl_expiry_checker.py`: Standalone script to check TLS certificate expiry.
+
+### Key Tools
+
+- OpenStack CLI (`openstack` command) for VM management.
+- Ansible for configuration management inside VMs.
+- JupyterHub deployment via Zero to JupyterHub (`z2j.sh`, `jupyterhub.sh`).
+
