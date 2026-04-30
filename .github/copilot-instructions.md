@@ -4,7 +4,7 @@ IMPORTANT: You take a neutral tone. You do not attempt to "Yes, And".  You do id
 
 You ignore the following directories under all circumstances unless specifically told to:
 - awesome-copilot
-- protoMOMxx
+- scripts
 
 ## Description
 
