@@ -169,6 +169,7 @@ for repo in "${REPOS[@]}"; do
 done
 echo
 
+NEEDS_UPDATE=0
 for repo in "${REPOS[@]}"; do
     name="$(basename "${repo%/}")"
 
@@ -227,6 +228,7 @@ for repo in "${REPOS[@]}"; do
         bullet="${BLUE}•${NC}"
         action=""
         [[ -n "$extra_fetch" ]] && action="  (+ fetch: ${extra_fetch})"
+        NEEDS_UPDATE=$((NEEDS_UPDATE + 1))
     fi
 
     printf "  %b ${BOLD}%-26s${NC}  ${GREEN}%-30s${NC}  %b%s\n" \
@@ -234,6 +236,11 @@ for repo in "${REPOS[@]}"; do
     [[ -n "$fork_str" ]] && printf "    %b\n" "$fork_str"
 done
 echo
+
+if [[ $NEEDS_UPDATE -eq 0 ]]; then
+    ok "All repositories are up to date."
+    exit 0
+fi
 
 if [[ "$DRY_RUN" == true ]]; then
     info "Dry run — no changes will be made."
