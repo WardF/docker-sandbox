@@ -38,8 +38,8 @@ Include every heading at every level, properly indented to reflect nesting depth
 ### Near the Top of Every Document
 
 - **Audience line:** one sentence identifying the intended reader and assumed background knowledge.
-- **Prompt summary:** A verbatim copy of the user's request, and then brief restatement of the user's request showing how it was interpreted.
-- **How to read this document:** (Present this in a highlighted callout block). A brief statement of how to read the document as follows (not verbatim if it can be updated for clarity):
+- **Prompt summary:** A verbatim copy of the user's request (in a blockquote), and then a brief restatement of the user's request showing how it was interpreted.
+- **How to read this document:** **(Required for all reports — do not omit.)** Present this in a `> [!NOTE]` highlighted callout block. A brief statement of how to read the document as follows (not verbatim if it can be updated for clarity):
    - Scan the front matter for initial summary information
    - Read the Appendices for additional insights
    - Visit the body of the report based on these initial impressions.
@@ -114,22 +114,61 @@ Avoid pseudo-code. Clearly mark any pseudo-code that cannot be avoided.
 
 ### PR Reviews
 
-#### Required Sections (in order)
+#### Document-Level Structure (every PR review, without exception)
 
-1. **Metadata table** (compact Markdown): PR link, author, requested reviewer, status, branch, net change count.
-2. **Verdict blockquote** — immediately after the metadata table, before the TOC. The verdict should help guide whether the PR should be accepted as is, with changes, or rejected. 
-   > **Verdict: [Verdict Decision] ** Brief reason.
-3. **Background** section:
+The top of the document MUST contain all of the following, in this order:
+
+1. **H1 title**
+2. **Audience line** — one sentence: `**Intended audience:** …`
+3. **"How to read this document" callout** — a `> [!NOTE]` block with at least: scan the verdict → check Issues/Recommendations → read Background → visit File-by-File Analysis.
+4. **Metadata table** (compact Markdown): PR link, author, requested reviewer, status, branch, net change count.
+5. **Verdict blockquote** — immediately after the metadata table, before the TOC.
+   > **Verdict: [Verdict Decision]** Brief reason.
+6. **Table of Contents** — every heading at every level, hierarchically numbered.
+
+#### Required Body Sections (in order)
+
+1. **Prompt Summary** — verbatim user request (in a blockquote) followed by a one-paragraph interpretation.
+2. **Background** section:
    - One subsection per linked GitHub issue: summarize the issue and any discussion on it.
    - One subsection summarizing the PR discussion (review comments, conversation).
-4. **File-by-File Analysis** — one `###` section per changed file:
+3. **File-by-File Analysis** — one `###` section per changed file:
    - `####` sub-sections per changed function or logical block (narrative only — do not mix issues into the narrative).
    - `#### Issues` at the end of each file section. Rename to `#### No Issues` if none exist.
      - `##### Issue N — Short title (Severity)` per issue.
-5. **Issues and Recommendations Summary** table, sorted High → Medium → Low.
-6. **AI-Authorship Assessment:** evaluate whether the PR appears AI-generated; estimate the extent of human review.
-7. **CI / Platform Compatibility:** acknowledge every platform in the CI matrix. Note only real concerns — do not manufacture issues where none exist.
-8. **Summary** (numbered points).
+4. **Issues and Recommendations Summary** table, sorted High → Medium → Low.
+5. **AI-Authorship Assessment:** evaluate whether the PR appears AI-generated; estimate the extent of human review.
+6. **CI / Platform Compatibility:** acknowledge every platform in the CI matrix. Note only real concerns — do not manufacture issues where none exist.
+7. **Summary** (numbered points).
+
+#### Required Appendices (every PR review, without exception)
+
+- **Appendix: Extractive Contribution Score** — 3-column table (see Appendices section below). **This appendix is mandatory for all PR reviews.**
+- **Appendix: Potential Unintended Consequences** — one subsection per consequence. State explicitly if none exist.
+- **Appendix: References** — 3-column table as specified under All Reports below. Always the final appendix.
+
+#### Pre-flight Checklist
+
+Before finalising a PR review, verify every item on this list is present:
+
+- [ ] Audience line present
+- [ ] "How to read this document" `[!NOTE]` callout present, before metadata table
+- [ ] Metadata table present with all required fields
+- [ ] Verdict blockquote immediately after metadata, before TOC
+- [ ] TOC covers every heading at every level
+- [ ] §1 Prompt Summary includes verbatim request in a blockquote
+- [ ] Background has one subsection per linked issue
+- [ ] Every file-by-file section ends with `#### Issues` or `#### No Issues`
+- [ ] Issues table sorted High → Medium → Low with explicit severity labels
+- [ ] AI-Authorship Assessment present
+- [ ] CI/Platform Compatibility covers every platform in the CI matrix
+- [ ] Summary present as numbered points
+- [ ] **Extractive Contribution Score appendix present** (3-column table, score 1–10)
+- [ ] **Potential Unintended Consequences appendix present**
+- [ ] Every inline citation uses `<a id="cite-N-K"></a>[text][ref-N]` format
+- [ ] References appendix is a 3-column `# | ↩ | Reference` table with backlinks
+- [ ] `[ref-N]: url` markdown definitions present at end of file
+- [ ] Attribution line and `[!CAUTION]` caveat at the bottom
 
 #### Issue Severity
 
@@ -165,9 +204,11 @@ Note Draft status explicitly in the verdict.
 
 ### PR Reviews Only
 
+These two appendices are **mandatory** for every PR review. A PR review is incomplete without them.
+
 **Extractive Contribution Score** — 3-column table: `Dimension` | `Assessment` | `Score` (🟢 / 🟡 / 🔴). Score range 1 (not extractive) to 10 (extremely extractive). Base the score on:
 - Stated impact of the PR
 - Actual findings of the review
 - Maintainer effort to independently verify the PR's claims — including effort to evaluate any suggested fixes
 
-**Potential Unintended Consequences** — one subsection per consequence. If none are identified, state that explicitly. Only include consequences of real significance.
+**Potential Unintended Consequences** — one subsection per consequence. If none are identified, state that explicitly with a brief explanation of why. Only include consequences of real significance.
