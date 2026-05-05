@@ -49,6 +49,7 @@ Treat this policy as applying across all projects in this workspace.
 | `netcdf-c/` | C | CMake + autotools |
 | `netcdf-cxx4/` | C++ | CMake + autotools |
 | `netcdf-fortran/` | Fortran/C | CMake + autotools |
+| `netcdf/` | Markdown / documentation | Gradle + Docker (Jekyll) |
 | `udunits-2/` | C | CMake + autotools |
 | `ldm/` | C | autotools |
 | `awips2/` | Java + Python | Mixed (RPM/EDEX/CAVE) |
@@ -156,6 +157,30 @@ ruff format src/
   ```
 - Non-Maven-Central artifacts (visad, jj2000, bounce) are fetched from Unidata's Nexus
   repository at `artifacts.unidata.ucar.edu` — configured in `settings.gradle.kts`.
+
+---
+
+## NetCDF (`netcdf/`)
+
+### Build
+
+```bash
+cd NUG-gradle
+
+# Build the NetCDF User's Guide site
+./gradlew buildJekyllSite
+
+# Live-edit the site locally
+./gradlew serveJekyllSite
+
+# Stop the local docs server
+./gradlew stopServe
+```
+
+- Language-agnostic repository for NetCDF documentation and shared format guidance.
+- The current and draft NetCDF User's Guide content lives under `NUG-main/`.
+- The docs build is managed from `NUG-gradle/` and uses Docker to render the Jekyll site.
+- Building the docs requires Java 17 or greater and Docker.
 
 ---
 
@@ -338,4 +363,3 @@ and OpenStack CLI recipes.
 - OpenStack CLI (`openstack` command) for VM management.
 - Ansible for configuration management inside VMs.
 - JupyterHub deployment via Zero to JupyterHub (`z2j.sh`, `jupyterhub.sh`).
-
