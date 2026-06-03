@@ -162,14 +162,71 @@ for repo in "${REPOS[@]}"; do
     printf "  Fetching %-26s" "$name"
     if git -C "$repo" fetch --all --quiet 2>/dev/null; then
         branch="$(git -C "$repo" rev-parse --abbrev-ref HEAD 2>/dev/null)"
+
+        behind=""
         behind="$(git -C "$repo" rev-list --count "HEAD..@{u}" 2>/dev/null)" || true
         if [[ -z "$behind" && -n "$branch" && "$branch" != "HEAD" ]]; then
             behind="$(git -C "$repo" rev-list --count "HEAD..origin/${branch}" 2>/dev/null)" || true
         fi
-        if [[ -n "$behind" && "$behind" -gt 0 ]]; then
-            printf "${BLUE}–${NC}\n"
+
+        ahead=""
+        ahead="$(git -C "$repo" rev-list --count "@{u}..HEAD" 2>/dev/null)" || true
+        if [[ -z "$ahead" && -n "$branch" && "$branch" != "HEAD" ]]; then
+            ahead="$(git -C "$repo" rev-list --count "origin/${branch}..HEAD" 2>/dev/null)" || true
+        fi
+
+        f_dirty=0; f_unmerged=0; f_untracked=0
+        while IFS= read -r sl; do
+            [[ -z "$sl" ]] && continue
+            xy="${sl:0:2}"
+            if   [[ "$xy" == "??" ]]; then
+                f_untracked=$((f_untracked + 1))
+            elif [[ "${sl:0:1}" == "U" || "${sl:1:1}" == "U" \
+                  || "$xy" == "AA" || "$xy" == "DD" ]]; then
+                f_unmerged=$((f_unmerged + 1))
+            else
+                f_dirty=$((f_dirty + 1))
+            fi
+        done < <(git -C "$repo" status --porcelain 2>/dev/null)
+
+        f_fork_behind=""
+        if git -C "$repo" remote 2>/dev/null | grep -q "^upstream$"; then
+            f_fork_behind="$(git -C "$repo" rev-list --count "main..upstream/main" 2>/dev/null)" || true
+        fi
+
+        suffix=""
+        if [[ -n "$ahead" && "$ahead" -gt 0 ]]; then
+            suffix+="${YELLOW}↑ ${ahead} ahead${NC}"
+        fi
+        if [[ "$f_dirty" -gt 0 ]]; then
+            [[ -n "$suffix" ]] && suffix+=" · "
+            suffix+="${YELLOW}~ ${f_dirty} dirty${NC}"
+        fi
+        if [[ "$f_unmerged" -gt 0 ]]; then
+            [[ -n "$suffix" ]] && suffix+=" · "
+            suffix+="${RED}! ${f_unmerged} unmerged${NC}"
+        fi
+        if [[ "$f_untracked" -gt 0 ]]; then
+            [[ -n "$suffix" ]] && suffix+=" · "
+            suffix+="${BLUE}? ${f_untracked} untracked${NC}"
+        fi
+        if [[ -n "$f_fork_behind" && "$f_fork_behind" -gt 0 ]]; then
+            [[ -n "$suffix" ]] && suffix+=" · "
+            suffix+="${YELLOW}fork ↑ ${f_fork_behind}${NC}"
+        fi
+
+        if [[ -n "$suffix" ]]; then
+            icon="${BLUE}–${NC}"
+        elif [[ -n "$behind" && "$behind" -gt 0 ]]; then
+            icon="${BLUE}–${NC}"
         else
-            printf "${GREEN}✓${NC}\n"
+            icon="${GREEN}✓${NC}"
+        fi
+
+        if [[ -n "$suffix" ]]; then
+            printf "%b  %b\n" "$icon" "$suffix"
+        else
+            printf "%b\n" "$icon"
         fi
     else
         printf "${RED}✗${NC}  (fetch failed — count may be stale)\n"
@@ -201,6 +258,46 @@ for repo in "${REPOS[@]}"; do
         behind_str="${YELLOW}${behind} ${noun_c} behind${NC}"
     fi
 
+    # Ahead count: local commits not yet on remote
+    ahead=""
+    ahead="$(git -C "$repo" rev-list --count "@{u}..HEAD" 2>/dev/null)" || true
+    if [[ -z "$ahead" && "$branch" != "(unknown)" ]]; then
+        ahead="$(git -C "$repo" rev-list --count "origin/${branch}..HEAD" 2>/dev/null)" || true
+    fi
+
+    # Local working-tree status: dirty, unmerged, untracked
+    dirty_count=0; unmerged_count=0; untracked_count=0
+    while IFS= read -r status_line; do
+        [[ -z "$status_line" ]] && continue
+        xy="${status_line:0:2}"
+        if [[ "$xy" == "??" ]]; then
+            untracked_count=$((untracked_count + 1))
+        elif [[ "${status_line:0:1}" == "U" || "${status_line:1:1}" == "U" \
+              || "$xy" == "AA" || "$xy" == "DD" ]]; then
+            unmerged_count=$((unmerged_count + 1))
+        else
+            dirty_count=$((dirty_count + 1))
+        fi
+    done < <(git -C "$repo" status --porcelain 2>/dev/null)
+
+    # Build local-state indicator string for display
+    local_str=""
+    if [[ -n "$ahead" && "$ahead" -gt 0 ]]; then
+        local_str+="${YELLOW}↑ ${ahead} ahead${NC}"
+    fi
+    if [[ "$dirty_count" -gt 0 ]]; then
+        [[ -n "$local_str" ]] && local_str+=" · "
+        local_str+="${YELLOW}~ ${dirty_count} dirty${NC}"
+    fi
+    if [[ "$unmerged_count" -gt 0 ]]; then
+        [[ -n "$local_str" ]] && local_str+=" · "
+        local_str+="${RED}! ${unmerged_count} unmerged${NC}"
+    fi
+    if [[ "$untracked_count" -gt 0 ]]; then
+        [[ -n "$local_str" ]] && local_str+=" · "
+        local_str+="${BLUE}? ${untracked_count} untracked${NC}"
+    fi
+
     # Fork check: if 'upstream' remote exists, compare local main against upstream/main
     fork_str=""
     if git -C "$repo" remote 2>/dev/null | grep -q "^upstream$"; then
@@ -227,12 +324,19 @@ for repo in "${REPOS[@]}"; do
     extra_fetch="${extra_fetch# }"  # trim leading space
 
     # Determine action annotation
+    has_local_issues=false
+    { [[ -n "$ahead" && "$ahead" -gt 0 ]] || [[ "$dirty_count" -gt 0 ]] \
+          || [[ "$unmerged_count" -gt 0 ]]; } && has_local_issues=true
+
     if [[ -n "$behind" && "$behind" -eq 0 ]]; then
         bullet="${YELLOW}⊘${NC}"
         action="  ${YELLOW}(skipped — up to date)${NC}"
     elif [[ -z "$pull_remote" ]]; then
         bullet="${YELLOW}⊘${NC}"
         action="  ${YELLOW}(skipped — no remotes)${NC}"
+    elif [[ "$has_local_issues" == true ]]; then
+        bullet="${YELLOW}⊘${NC}"
+        action="  ${YELLOW}(skipped — local changes pending)${NC}"
     else
         bullet="${BLUE}•${NC}"
         action=""
@@ -243,6 +347,7 @@ for repo in "${REPOS[@]}"; do
     printf "  %b ${BOLD}%-26s${NC}  ${GREEN}%-30s${NC}  %b%s\n" \
         "$bullet" "$name" "$branch" "$behind_str" "$action"
     [[ -n "$fork_str" ]] && printf "    %b\n" "$fork_str"
+    [[ -n "$local_str" ]] && printf "    %b\n" "$local_str"
 done
 echo
 
@@ -298,6 +403,39 @@ for repo in "${REPOS[@]}"; do
     fi
     if [[ -n "$cur_behind" && "$cur_behind" -eq 0 ]]; then
         info "Already up to date — skipping."
+        SKIP=$((SKIP + 1))
+        echo
+        continue
+    fi
+
+    # Skip repos with local changes that would block a clean pull
+    cur_dirty=0; cur_unmerged=0
+    while IFS= read -r status_line; do
+        [[ -z "$status_line" ]] && continue
+        xy="${status_line:0:2}"
+        [[ "$xy" == "??" ]] && continue
+        if [[ "${status_line:0:1}" == "U" || "${status_line:1:1}" == "U" \
+              || "$xy" == "AA" || "$xy" == "DD" ]]; then
+            cur_unmerged=$((cur_unmerged + 1))
+        else
+            cur_dirty=$((cur_dirty + 1))
+        fi
+    done < <(git -C "$repo" status --porcelain 2>/dev/null)
+
+    if [[ "$cur_dirty" -gt 0 || "$cur_unmerged" -gt 0 ]]; then
+        warn "Local changes present — skipping to avoid conflicts."
+        SKIP=$((SKIP + 1))
+        echo
+        continue
+    fi
+
+    cur_ahead=""
+    cur_ahead="$(git -C "$repo" rev-list --count "@{u}..HEAD" 2>/dev/null)" || true
+    if [[ -z "$cur_ahead" && -n "$cur_branch" ]]; then
+        cur_ahead="$(git -C "$repo" rev-list --count "origin/${cur_branch}..HEAD" 2>/dev/null)" || true
+    fi
+    if [[ -n "$cur_ahead" && "$cur_ahead" -gt 0 ]]; then
+        warn "Local commits ahead of remote — skipping (push or merge first)."
         SKIP=$((SKIP + 1))
         echo
         continue
