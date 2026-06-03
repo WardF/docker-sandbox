@@ -161,9 +161,18 @@ for repo in "${REPOS[@]}"; do
     name="$(basename "${repo%/}")"
     printf "  Fetching %-26s" "$name"
     if git -C "$repo" fetch --all --quiet 2>/dev/null; then
-        printf "${GREEN}✓${NC}\n"
+        branch="$(git -C "$repo" rev-parse --abbrev-ref HEAD 2>/dev/null)"
+        behind="$(git -C "$repo" rev-list --count "HEAD..@{u}" 2>/dev/null)" || true
+        if [[ -z "$behind" && -n "$branch" && "$branch" != "HEAD" ]]; then
+            behind="$(git -C "$repo" rev-list --count "HEAD..origin/${branch}" 2>/dev/null)" || true
+        fi
+        if [[ -n "$behind" && "$behind" -gt 0 ]]; then
+            printf "${BLUE}–${NC}\n"
+        else
+            printf "${GREEN}✓${NC}\n"
+        fi
     else
-        printf "${YELLOW}⚠  (fetch failed — count may be stale)${NC}\n"
+        printf "${RED}✗${NC}  (fetch failed — count may be stale)\n"
         FETCH_FAILED_REPOS+=("$name")
     fi
 done
