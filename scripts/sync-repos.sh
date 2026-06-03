@@ -215,9 +215,9 @@ for repo in "${REPOS[@]}"; do
             suffix+="${YELLOW}fork ↑ ${f_fork_behind}${NC}"
         fi
 
-        if [[ -n "$suffix" ]]; then
-            icon="${BLUE}–${NC}"
-        elif [[ -n "$behind" && "$behind" -gt 0 ]]; then
+        if [[ "$f_unmerged" -gt 0 ]]; then
+            icon="${RED}–${NC}"
+        elif [[ -n "$suffix" ]] || [[ -n "$behind" && "$behind" -gt 0 ]]; then
             icon="${BLUE}–${NC}"
         else
             icon="${GREEN}✓${NC}"
