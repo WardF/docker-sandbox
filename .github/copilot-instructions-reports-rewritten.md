@@ -91,6 +91,8 @@ Adapt the caveat text to the specific report context (e.g., call out any known e
 > verification, not a conclusion.
 ```
 
+3. Include the same AI limitation block immediately after the 'how to read' section at the top of the document, separating the two blocks with a '---' line. The AI limitation block at the top of the file should be identical to the block at the end, so you should insert this top-block after generating the bottom block.
+
 ---
 
 ## Context-Specific Rules
