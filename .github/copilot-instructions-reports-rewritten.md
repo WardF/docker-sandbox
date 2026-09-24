@@ -61,7 +61,7 @@ Explain *why*, not just *what*.
 ### Code
 
 - Always use fenced code blocks with a language tag.
-- Use ` ```diff ` for before/after comparisons.
+- Use ` ```diff ` for before/after comparisons. ALWAYS include line numbers/line number ranges when showing diff blocks or making change suggestions.
 - Prefer real code over pseudo-code. Clearly label any pseudo-code that cannot be avoided.
 
 ### No Redundancy
