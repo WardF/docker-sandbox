@@ -107,7 +107,7 @@ Avoid pseudo-code. Clearly mark any pseudo-code that cannot be avoided.
 
 #### Required Sections (in order)
 
-1. **Metadata table** (compact Markdown): Issue link, author, participants.
+1. **Metadata table** (compact Markdown): Issue and/or PR link, author, participants.
 2. **Verdict blockquote** — immediately after the metadata table, before the TOC. Describes whether the issue is valid, and an estimate of how urgent (or not) the issue is.  
    > **Verdict: [Verdict Decision] ** Brief reason.
 3. **Background** section:
