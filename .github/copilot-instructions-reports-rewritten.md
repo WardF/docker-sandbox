@@ -46,7 +46,7 @@ Include every heading at every level, properly indented to reflect nesting depth
 
 ### Style
 
-- **Bold the first use** of each domain-specific term or identifier inline. No separate glossary unless the document is reference material.
+- **Bold the first use** of each domain-specific term or identifier inline.
 - Use status emoji (🔴 🟡 🟢 ✅ ❌) to communicate importance and state. Limit emoji to status use — no decorative overuse.
 
 ### Narrative Order (within each section)
@@ -147,6 +147,7 @@ The top of the document MUST contain all of the following, in this order:
 
 - **Appendix: Extractive Contribution Score** — 3-column table (see Appendices section below). **This appendix is mandatory for all PR reviews.**
 - **Appendix: Potential Unintended Consequences** — one subsection per consequence. State explicitly if none exist.
+- **Appendix: Glossary** — alphabetized `Term | Meaning` table as specified under All Reports below. Place immediately before References.
 - **Appendix: References** — 3-column table as specified under All Reports below. Always the final appendix.
 
 #### Pre-flight Checklist
@@ -167,6 +168,7 @@ Before finalising a PR review, verify every item on this list is present:
 - [ ] Summary present as numbered points
 - [ ] **Extractive Contribution Score appendix present** (3-column table, score 1–10)
 - [ ] **Potential Unintended Consequences appendix present**
+- [ ] Glossary appendix appears in the TOC and immediately precedes References
 - [ ] Every inline citation uses `<a id="cite-N-K"></a>[text][ref-N]` format
 - [ ] References appendix is a 3-column `# | ↩ | Reference` table with backlinks
 - [ ] `[ref-N]: url` markdown definitions present at end of file
@@ -201,6 +203,8 @@ Note Draft status explicitly in the verdict.
 ## Appendices
 
 ### All Reports
+
+**Glossary** (required for every report): Include a numbered H2 appendix titled `Appendix: Glossary` immediately before the References appendix, and list it in the TOC. Use an alphabetized `Term | Meaning` table. Define report-specific terms, acronyms, and identifiers that the intended audience may not know. Expand acronyms and explain what each term means in this report in one or two sentences. If no terms need defining, keep the appendix and write "No glossary entries are needed for the intended audience."
 
 **References** (always the final appendix): enumerate all sources used. Format as a 3-column table: `# | ↩ | Reference`. The `↩` column must contain `[↩](#cite-N-K)` backlinks to the HTML anchors placed in the body (see Citation anchors and backlinks above). Inline citations must clearly map to this list. Markdown reference link definitions (`[ref-N]: url`) must be included so forward citations are also clickable.
 
