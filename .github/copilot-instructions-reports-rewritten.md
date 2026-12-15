@@ -27,13 +27,20 @@
 - Single **H1** title.
 - **H2** sections, **H3** subsections; **H4**/**H5** for deeper nesting (e.g., individual files, individual issues within a file).
 - Separate major sections with `---`.
-- Number sections hierarchically: `1)`, `2)`, `2.1)`, `2.2)`, etc.
+- Number sections hierarchically: `1)`, `2)`, `2.1)`, `2.2)`, etc. Use that format in TOC labels; use hyphen-separated numbering in linked headings as described below.
 - Use bullet lists within sections for sequences of individual points.
 - Match depth to complexity: simple topics need only a section or two; multi-layered problems use the full structure.
 
 ### Table of Contents
 
 Include every heading at every level, properly indented to reflect nesting depth. All entries must use the hierarchical numbering scheme.
+
+### Internal Links: VS Code Preview and Obsidian Reading View
+
+- **Section links must work in both readers without plugins.** Use standard Markdown links whose fragments exactly match the destination heading text. Make each linked heading unique and use only lowercase ASCII letters, digits, and hyphens. Keep human-readable numbering and capitalization in the link label. For example, `[2.1) Migration Rationale](#2-1-migration-rationale)` links to `### 2-1-migration-rationale`. Use this format for the actual heading text; section and appendix names given elsewhere in these instructions are their human-readable labels.
+- **Apply this rule to every section jump**, including the TOC, callouts, cross-references, and appendix links. Do not use Obsidian wikilinks or block IDs for shared reports.
+- **Keep exact citation backlinks** using the existing `cite-N-K` HTML anchors. For exact jumps in Obsidian Reading view, use a plugin that supports HTML anchors, such as [GFM Compatibility](https://github.com/MMadmer/Obsidian-GFM-Compatibility). If plugin-free citation navigation is required, provide clearly labeled links to the containing sections as a fallback; do not present them as exact citation backlinks.
+- **Before finalizing**, verify that every section fragment matches a unique heading and that every exact citation backlink has a matching anchor. If both readers are available, test one TOC jump and one citation backlink in each, with the plugin enabled for exact citation jumps in Obsidian. Do not claim reader testing if only the Markdown source was checked.
 
 ### Near the Top of Every Document
 
@@ -159,6 +166,7 @@ Before finalising a PR review, verify every item on this list is present:
 - [ ] Metadata table present with all required fields
 - [ ] Verdict blockquote immediately after metadata, before TOC
 - [ ] TOC covers every heading at every level
+- [ ] Section link fragments match unique headings exactly; citation backlinks resolve to their matching HTML anchors
 - [ ] §1 Prompt Summary includes verbatim request in a blockquote
 - [ ] Background has one subsection per linked issue
 - [ ] Every file-by-file section ends with `#### Issues` or `#### No Issues`
@@ -204,7 +212,7 @@ Note Draft status explicitly in the verdict.
 
 ### All Reports
 
-**Glossary** (required for every report): Include a numbered H2 appendix titled `Appendix: Glossary` immediately before the References appendix, and list it in the TOC. Use an alphabetized `Term | Meaning` table. Define report-specific terms, acronyms, and identifiers that the intended audience may not know. Expand acronyms and explain what each term means in this report in one or two sentences. If no terms need defining, keep the appendix and write "No glossary entries are needed for the intended audience."
+**Glossary** (required for every report): Include a numbered H2 appendix labeled `Appendix: Glossary` immediately before the References appendix, and list it in the TOC. Use an alphabetized `Term | Meaning` table. Define report-specific terms, acronyms, and identifiers that the intended audience may not know. Expand acronyms and explain what each term means in this report in one or two sentences. If no terms need defining, keep the appendix and write "No glossary entries are needed for the intended audience."
 
 **References** (always the final appendix): enumerate all sources used. Format as a 3-column table: `# | ↩ | Reference`. The `↩` column must contain `[↩](#cite-N-K)` backlinks to the HTML anchors placed in the body (see Citation anchors and backlinks above). Inline citations must clearly map to this list. Markdown reference link definitions (`[ref-N]: url`) must be included so forward citations are also clickable.
 
