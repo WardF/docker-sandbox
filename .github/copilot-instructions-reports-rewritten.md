@@ -27,7 +27,7 @@
 - Single **H1** title.
 - **H2** sections, **H3** subsections; **H4**/**H5** for deeper nesting (e.g., individual files, individual issues within a file).
 - Separate major sections with `---`.
-- Number sections hierarchically: `1)`, `2)`, `2.1)`, `2.2)`, etc. Use that format in TOC labels; use hyphen-separated numbering in linked headings as described below.
+- Number sections hierarchically: `1)`, `2)`, `2.1)`, `2.2)`, etc. Use readable titles with this numbering in both headings and TOC labels, for example `## 1) Prompt Summary` and `### 2.1) PR discussion`.
 - Use bullet lists within sections for sequences of individual points.
 - Match depth to complexity: simple topics need only a section or two; multi-layered problems use the full structure.
 
@@ -37,10 +37,10 @@ Include every heading at every level, properly indented to reflect nesting depth
 
 ### Internal Links: VS Code Preview and Obsidian Reading View
 
-- **Section links must work in both readers without plugins.** Use standard Markdown links whose fragments exactly match the destination heading text. Make each linked heading unique and use only lowercase ASCII letters, digits, and hyphens. Keep human-readable numbering and capitalization in the link label. For example, `[2.1) Migration Rationale](#2-1-migration-rationale)` links to `### 2-1-migration-rationale`. Use this format for the actual heading text; section and appendix names given elsewhere in these instructions are their human-readable labels.
+- **Section links must work in both readers without plugins.** Use standard Markdown links whose fragments resolve to the destination heading's generated anchor, not its literal text. For example, link to `## 1) Prompt Summary` with `[1) Prompt Summary](#1-prompt-summary)`. Keep headings readable and unique. If punctuation or duplicate anchors prevent a shared fragment from working in both readers, revise the heading rather than displaying the fragment as its title.
 - **Apply this rule to every section jump**, including the TOC, callouts, cross-references, and appendix links. Do not use Obsidian wikilinks or block IDs for shared reports.
 - **Keep exact citation backlinks** using the existing `cite-N-K` HTML anchors. For exact jumps in Obsidian Reading view, use a plugin that supports HTML anchors, such as [GFM Compatibility](https://github.com/MMadmer/Obsidian-GFM-Compatibility). If plugin-free citation navigation is required, provide clearly labeled links to the containing sections as a fallback; do not present them as exact citation backlinks.
-- **Before finalizing**, verify that every section fragment matches a unique heading and that every exact citation backlink has a matching anchor. If both readers are available, test one TOC jump and one citation backlink in each, with the plugin enabled for exact citation jumps in Obsidian. Do not claim reader testing if only the Markdown source was checked.
+- **Before finalizing**, verify that every section fragment targets the intended generated heading anchor and that every exact citation backlink has a matching anchor. If both readers are available, test representative TOC jumps, including a numbered subsection, and one citation backlink in each, with the plugin enabled for exact citation jumps in Obsidian. Do not claim reader testing if only the Markdown source was checked.
 
 ### Near the Top of Every Document
 
@@ -166,7 +166,7 @@ Before finalising a PR review, verify every item on this list is present:
 - [ ] Metadata table present with all required fields
 - [ ] Verdict blockquote immediately after metadata, before TOC
 - [ ] TOC covers every heading at every level
-- [ ] Section link fragments match unique headings exactly; citation backlinks resolve to their matching HTML anchors
+- [ ] Section link fragments resolve to the intended generated anchors for the readable numbered headings; citation backlinks resolve to their matching HTML anchors
 - [ ] §1 Prompt Summary includes verbatim request in a blockquote
 - [ ] Background has one subsection per linked issue
 - [ ] Every file-by-file section ends with `#### Issues` or `#### No Issues`
