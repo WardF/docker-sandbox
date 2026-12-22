@@ -120,6 +120,7 @@ Avoid pseudo-code. Clearly mark any pseudo-code that cannot be avoided.
 3. **Background** section:
    - One subsection per linked GitHub issue: summarize the issue and any discussion on it.
    - One subsection summarizing any linked PR discussion (review comments, conversation).
+4. **Appendix: Adversarial Assessment** — required; see Appendices below.
 
 ### PR Reviews
 
@@ -154,6 +155,7 @@ The top of the document MUST contain all of the following, in this order:
 
 - **Appendix: Extractive Contribution Score** — 3-column table (see Appendices section below). **This appendix is mandatory for all PR reviews.**
 - **Appendix: Potential Unintended Consequences** — one subsection per consequence. State explicitly if none exist.
+- **Appendix: Adversarial Assessment** — challenge the PR's central claim as specified under Issue and PR Reviews below. Place immediately before the Glossary.
 - **Appendix: Glossary** — alphabetized `Term | Meaning` table as specified under All Reports below. Place immediately before References.
 - **Appendix: References** — 3-column table as specified under All Reports below. Always the final appendix.
 
@@ -176,6 +178,7 @@ Before finalising a PR review, verify every item on this list is present:
 - [ ] Summary present as numbered points
 - [ ] **Extractive Contribution Score appendix present** (3-column table, score 1–10)
 - [ ] **Potential Unintended Consequences appendix present**
+- [ ] **Adversarial Assessment appendix present**, listed in the TOC and immediately preceding the Glossary
 - [ ] Glossary appendix appears in the TOC and immediately precedes References
 - [ ] Every inline citation uses `<a id="cite-N-K"></a>[text][ref-N]` format
 - [ ] References appendix is a 3-column `# | ↩ | Reference` table with backlinks
@@ -216,9 +219,17 @@ Note Draft status explicitly in the verdict.
 
 **References** (always the final appendix): enumerate all sources used. Format as a 3-column table: `# | ↩ | Reference`. The `↩` column must contain `[↩](#cite-N-K)` backlinks to the HTML anchors placed in the body (see Citation anchors and backlinks above). Inline citations must clearly map to this list. Markdown reference link definitions (`[ref-N]: url`) must be included so forward citations are also clickable.
 
+### Issue and PR Reviews
+
+**Adversarial Assessment** (required for every issue and PR review): Include a numbered H2 appendix labeled `Appendix: Adversarial Assessment`. List it in the TOC and place it immediately before the Glossary.
+
+Start from the working hypothesis **"This is incorrect."** Treat it as a hypothesis to test, not a conclusion to defend. For an **issue**, challenge whether the reported behavior is a defect, whether the proposed cause explains the evidence, and whether the claimed impact or urgency is justified. For a **PR**, challenge whether the change addresses the underlying problem, whether its tests distinguish the fix from the old behavior, and whether it preserves any guarantees it claims to preserve.
+
+Present the strongest evidence-backed objection, the strongest evidence against that objection, and what would resolve any remaining uncertainty. Cite the evidence inline using the report's existing citation and backlink conventions. Distinguish confirmed findings from unverified concerns; if no material objection survives, say so and explain why. If an objection changes the verdict or recommendation, update the main review rather than leaving the finding buried in the appendix.
+
 ### PR Reviews Only
 
-These two appendices are **mandatory** for every PR review. A PR review is incomplete without them.
+These two additional appendices are **mandatory** for every PR review. A PR review is incomplete without them.
 
 **Extractive Contribution Score** — 3-column table: `Dimension` | `Assessment` | `Score` (🟢 / 🟡 / 🔴). Score range 1 (not extractive) to 10 (extremely extractive). Base the score on:
 - Stated impact of the PR
