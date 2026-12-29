@@ -9,7 +9,7 @@
 - **Status changes:** when a report is updated and the PR/issue status has changed, prepend the new status to the filename (e.g., `MERGED-AI-PR-...`), move the file into a matching subdirectory (e.g., `MERGED/`), and update the status field in the report.
 - **Draft PRs:** reports for PRs that are in draft state must be prefixed with `DRAFT-` (e.g., `DRAFT-AI-PR-...`) and placed in a `DRAFT/` subdirectory inside the project-specific reports directory (e.g., `AI-REPORTS/netcdf-c/DRAFT/`). When a draft PR is promoted to ready-for-review, remove the `DRAFT-` prefix and move the file up to the main project subdirectory. When it merges or closes, apply the normal `MERGED-` / `CLOSED-` prefix and move to the matching subdirectory.
 - **CI failures:** report them; do not investigate them.
-- **Reference links:** Cite sources inline in the body using direct Markdown links such as `[3](https://example.org/source)`, and link the corresponding title directly to the same URL in the References appendix. Do not rely on `[ref-N]` definitions for citation links.
+- **Reference links:** Inline citations must jump to the numbered References table, not to external sources. Use `[[#^references-table|3]]` for reference 3, or `[[#^references-table\|3]]` inside a table. Place `^references-table` on a separate line with a blank line before and after it, immediately following the References table. The citation number identifies the matching row; Obsidian jumps to the table, not an individual row. Put external source links only in the References table's `Reference` column.
 - **Citation targets and backlinks:** Give each cited paragraph or structured block one unique Obsidian block ID, such as `^cite-3-1` for the first use of reference 3. Place it at the end of a paragraph, or on a separate line with a blank line before and after a table, callout, or other structured block. The References table's `↩` column must link back to each containing block with `[[#^cite-3-1\|↩]]`, or `[[#^cite-3-1\|↩1]] [[#^cite-3-2\|↩2]]` for multiple uses. Multiple citations in the same block share its ID. Obsidian cannot jump to a specific table cell, so the backlink lands at its containing table; don't describe that as an exact cell jump.
 - **External citations for technical claims:** Assertions about language-defined or platform-defined behavior — undefined behavior, standard library semantics, POSIX behavior, compiler or OS specifics — MUST be accompanied by an external citation (e.g., C/C++ standard, POSIX specification, cppreference.com, or relevant vendor documentation). Do not assert UB or standard behavior without a citable source.
 
@@ -39,8 +39,8 @@ Include every heading at every level, properly indented to reflect nesting depth
 
 - **Obsidian Reading View without community plugins is the default for workspace reports.** Use native [Obsidian heading and block links](https://help.obsidian.md/links). Do not substitute GitHub/VS Code slug fragments or raw HTML anchors; those are not reliable Obsidian navigation targets. Obsidian internal links are not expected to work in generic Markdown previews.
 - **Use literal heading text for every section jump**, including the TOC, callouts, cross-references, and appendix links. For `## 1) Prompt Summary`, write `[[#1) Prompt Summary]]`. To shorten the label, use `[[#1) Prompt Summary|Prompt Summary]]`; inside a table, escape the alias pipe: `[[#1) Prompt Summary\|Prompt Summary]]`. Keep headings unique and preserve their numbering and punctuation in link destinations.
-- **Use native block IDs for citation backlinks**, as described above. For external files and web sources, keep regular Markdown links with direct destinations.
-- **Before finalizing**, verify that every section link matches its literal heading, every backlink resolves to a unique block ID at the intended citation, and each table's alias pipes are escaped. If Obsidian is available, click a numbered subsection, a citation's external link, and a backlink in Reading View without community plugins. Otherwise report only source-level verification.
+- **Use native block IDs for inline citations and citation backlinks**, as described above. Use direct Markdown links for source titles in the References table.
+- **Before finalizing**, verify that every section link matches its literal heading, every citation points to the References table and has a matching numbered row, every backlink resolves to the corresponding cited block, and each table's alias pipes are escaped. Check that external source links appear only in the References table. If Obsidian is available, click a numbered subsection, an inline citation, the corresponding external source link, and a backlink in Reading View without community plugins. Otherwise report only source-level verification.
 
 ### Near the Top of Every Document
 
@@ -180,9 +180,9 @@ Before finalising a PR review, verify every item on this list is present:
 - [ ] **Potential Unintended Consequences appendix present**
 - [ ] **Adversarial Assessment appendix present**, listed in the TOC and immediately preceding the Glossary
 - [ ] Glossary appendix appears in the TOC and immediately precedes References
-- [ ] Every inline citation links directly to its source and belongs to an Obsidian block with a backlink
+- [ ] Every inline citation jumps to the References table, displays its source number, and belongs to an Obsidian block with a backlink
 - [ ] References appendix is a 3-column `# | ↩ | Reference` table with backlinks
-- [ ] References appendix source titles link directly to the same URLs used inline
+- [ ] External source links appear only on the corresponding titles in the References table
 - [ ] Attribution line and `[!CAUTION]` caveat at the bottom
 
 #### Issue Severity
@@ -217,7 +217,7 @@ Note Draft status explicitly in the verdict.
 
 **Glossary** (required for every report): Include a numbered H2 appendix labeled `Appendix: Glossary` immediately before the References appendix, and list it in the TOC. Use an alphabetized `Term | Meaning` table. Define report-specific terms, acronyms, and identifiers that the intended audience may not know. Expand acronyms and explain what each term means in this report in one or two sentences. If no terms need defining, keep the appendix and write "No glossary entries are needed for the intended audience."
 
-**References** (always the final appendix): enumerate all sources used. Format as a 3-column table: `# | ↩ | Reference`. The `↩` column contains native block backlinks such as `[[#^cite-3-1\|↩]]` to the cited passages or tables. The `Reference` column links each descriptive source title directly to the same URL used by its numbered inline citation.
+**References** (always the final appendix): enumerate all sources used. Format as a 3-column table: `# | ↩ | Reference`. Assign the table the `^references-table` block ID. The `#` column matches the numbers displayed by inline citations; the `↩` column contains native block backlinks such as `[[#^cite-3-1\|↩]]` to the cited passages or tables. The `Reference` column links each descriptive source title directly to its external source.
 
 ### Issue and PR Reviews
 

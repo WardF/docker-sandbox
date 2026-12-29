@@ -14,7 +14,7 @@ you are modifying.
 
 ## Reporting
 
-- When generating or updating reports, follow [Report Generation Instructions](copilot-instructions-reports-rewritten.md). Target Obsidian Reading View without community plugins: use native heading and block links for navigation, direct Markdown links for sources, and verify the table of contents and citation backlinks before finalizing.
+- When generating or updating reports, follow [Report Generation Instructions](copilot-instructions-reports-rewritten.md). Target Obsidian Reading View without community plugins: use native heading and block links, make inline citations jump to the numbered References table, put external source links only in that table, and verify forward links and backlinks before finalizing.
 
 ## AI-Assisted Contribution Policy
 
