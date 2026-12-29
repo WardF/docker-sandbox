@@ -14,8 +14,7 @@ you are modifying.
 
 ## Reporting
 
-- When asked to generate reports:
-  - Reference the additional custom instructions file copilot-instructions-reports-rewritten.md for additional formatting requirements. After generating reports, double-check that the format adheres to the requested format, with particular attention to inline references, forward references, and reverse links in the references appendix.
+- When generating or updating reports, follow [Report Generation Instructions](copilot-instructions-reports-rewritten.md). Target Obsidian Reading View without community plugins: use native heading and block links for navigation, direct Markdown links for sources, and verify the table of contents and citation backlinks before finalizing.
 
 ## AI-Assisted Contribution Policy
 
